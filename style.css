@@ -4,18 +4,18 @@
 
 body {
   margin: 0;
-  background: #080706;
-  color: #fff6e4;
+  background: #180914;
+  color: #fff3f8;
   font: 17px/1.65 Georgia,"Noto Serif Khmer",serif;
-  --gold: #ffcf56;
-  --soft: #ddd2bf;
+  --pink: #ff9fc8;
+  --soft: #f3d2df;
 }
 
 body:before {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse at 80% 48%,#291a075e,transparent 57%),radial-gradient(ellipse at 0 100%,#50330836,transparent 50%);
+  background: radial-gradient(ellipse at 80% 48%,#92235870,transparent 57%),radial-gradient(ellipse at 0 100%,#9e356550,transparent 50%);
   pointer-events: none;
 }
 
@@ -63,7 +63,7 @@ svg {
 }
 
 header span svg {
-  color: var(--gold);
+  color: var(--pink);
   width: 31px;
   height: 31px;
 }
@@ -75,8 +75,8 @@ button,input {
 button {
   color: inherit;
   cursor: pointer;
-  border: 1px solid #e9c77b52;
-  background: #18140f99;
+  border: 1px solid #f592bc70;
+  background: #481a3499;
   border-radius: 40px;
   padding: 10px 18px;
   font: 14px/1.5 Arial,"Noto Sans Khmer",sans-serif;
@@ -89,7 +89,7 @@ button {
 
 button:hover {
   transform: translateY(-3px);
-  border-color: var(--gold);
+  border-color: var(--pink);
 }
 
 button:focus-visible {
@@ -109,7 +109,7 @@ nav {
 #sound {
   padding: 10px;
   width: 45px;
-  color: var(--gold);
+  color: var(--pink);
 }
 
 main {
@@ -165,7 +165,7 @@ h1 {
 }
 
 em {
-  color: var(--gold);
+  color: var(--pink);
   font-weight: 400;
 }
 
@@ -178,7 +178,7 @@ h1 svg {
 }
 
 small {
-  color: var(--gold);
+  color: var(--pink);
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -188,7 +188,7 @@ small:before,small:after {
   content: "";
   height: 1px;
   width: 36px;
-  background: #dfb44e99;
+  background: #f594bc99;
 }
 
 .words small:after {
@@ -213,17 +213,17 @@ p {
 }
 
 .cta {
-  background: linear-gradient(110deg,#ffe596,#ffc33a);
-  color: #201200;
+  background: linear-gradient(110deg,#ffd0e5,#ff82b6);
+  color: #400c26;
   padding: 16px 30px;
   font-size: 16px;
   font-weight: 600;
-  box-shadow: 0 6px 36px #ffbf281f;
+  box-shadow: 0 6px 36px #ff6aab33;
   border: none;
 }
 
 .cta:hover {
-  box-shadow: 0 5px 40px #ffbf2844;
+  box-shadow: 0 5px 40px #ff70aa66;
 }
 
 .cta svg:last-child {
@@ -231,25 +231,25 @@ p {
 }
 
 footer {
-  color: #b4a993;
+  color: #e0b3c9;
   min-height: 92px;
-  border-top: 1px solid #ffe38b24;
+  border-top: 1px solid #ff99bf45;
   font-size: 10px;
 }
 
 footer b {
-  color: var(--gold);
+  color: var(--pink);
   font-size: 16px;
 }
 
 .letter {
-  max-width: 560px;
-  background: #fff1d6;
-  color: #39230d;
-  padding: 28px 7%;
+  max-width: 610px;
+  background: #fff0f6;
+  color: #49152c;
+  padding: 28px clamp(22px, 4vw, 44px);
   border-radius: 6px;
   margin: 20px auto;
-  box-shadow: 0 8px 64px #e2901830;
+  box-shadow: 0 8px 64px #f97aab38;
   text-align: left;
   animation: appear .7s;
 }
@@ -261,19 +261,19 @@ footer b {
 }
 
 .letter em {
-  color: #885400;
+  color: #a52658;
   font-size: 24px;
 }
 
 .envelope {
   display: flex;
   margin: 38px auto;
-  background: #f2c66d;
+  background: #eb85ac;
   border-radius: 7px;
   position: relative;
   width: 260px;
   height: 160px;
-  box-shadow: 0 8px 55px #f6a21730;
+  box-shadow: 0 8px 55px #fb7ab645;
 }
 
 .envelope:before {
@@ -281,12 +281,12 @@ footer b {
   position: absolute;
   inset: 0;
   clip-path: polygon(0 0,100% 0,50% 67%);
-  background: #ffe5a4;
+  background: #ffc4d9;
 }
 
 .envelope b {
   z-index: 1;
-  background: #9b4c0c;
+  background: #a51751;
   width: 50px;
   line-height: 50px;
   border-radius: 50%;
@@ -299,8 +299,8 @@ footer b {
   width: 210px;
   height: 105px;
   border-radius: 50% / 22%;
-  background: linear-gradient(#fff1ce 40%,#ecb553 41% 57%,#fff1ce 58% 78%,#ce8834 79%);
-  box-shadow: 0 10px 0 6px #71421c,0 14px 0 12px #ffc75f;
+  background: linear-gradient(#ffe2ed 40%,#ef8cb3 41% 57%,#ffe2ed 58% 78%,#c85485 79%);
+  box-shadow: 0 10px 0 6px #8e3457,0 14px 0 12px #ff99bf;
 }
 
 .cake:before {
@@ -308,7 +308,7 @@ footer b {
   position: absolute;
   inset: 0 0 55%;
   border-radius: 50%;
-  background: #fff8e7;
+  background: #fff6fb;
 }
 
 .candle {
@@ -317,7 +317,7 @@ footer b {
   top: -46px;
   width: 13px;
   height: 66px;
-  background: repeating-linear-gradient(45deg,#ffc12c 0 7px,#fff 7px 13px);
+  background: repeating-linear-gradient(45deg,#f15d99 0 7px,#fff 7px 13px);
 }
 
 .flame {
@@ -353,14 +353,14 @@ footer b {
 }
 
 .gifts .seen {
-  border-color: gold;
-  color: gold;
+  border-color: var(--pink);
+  color: var(--pink);
   font-size: 32px;
 }
 
 .photo {
   padding: 9px;
-  background: #fffae9;
+  background: #fff0f5;
   border-radius: 4px;
   transform: rotate(-2deg);
   margin: 18px auto;
@@ -370,7 +370,7 @@ footer b {
   width: min(73vw,400px);
   height: 39svh;
   object-fit: contain;
-  background: #19150f;
+  background: #290c1f;
 }
 
 .zoom {
@@ -563,4 +563,18 @@ input {
     display: none;
   }
 
+}
+
+/* Tint only the gift artwork. Gallery photos keep their natural colors. */
+.art img, .gifts img {
+  filter: hue-rotate(-69deg) saturate(.82) brightness(1.12);
+}
+.letter {
+  border: 1px solid #ffc5da;
+  outline: 1px solid #d4799f70;
+  outline-offset: -9px;
+}
+.letter em:last-child {
+  display: block;
+  text-align: right;
 }
