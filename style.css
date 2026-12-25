@@ -163,3 +163,49 @@ html[lang=km] small,html[lang=km] .mark{font-size:14px}
   .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   h1{font-size:clamp(60px,7.5vw,108px)}
 }
+
+/* The frosting center is 29% down the square cake illustration. */
+.cake{aspect-ratio:1;container-type:inline-size;margin:14px auto}
+.cake .art{width:100%;height:100%;max-width:none}
+.candles{inset:auto auto 71% 50%;transform:translateX(-50%);width:4%;height:19%;z-index:1;box-shadow:0 -3cqw 8cqw #ffc96488}
+.candles i{width:100%;height:100%;border-radius:35% 35% 24% 24% / 5%;background:linear-gradient(90deg,#7d244440,transparent 32%,#fffc 53%,transparent 70%,#65133044),repeating-linear-gradient(-32deg,#fff3da 0 1.6cqw,var(--rose) 1.6cqw 3.2cqw);box-shadow:0 1cqw 1cqw -.4cqw #992b4455}
+.candles i:after{content:'';position:absolute;width:14%;height:11%;left:43%;bottom:99%;background:#572f2b}
+.candles i:before{width:110%;left:-5%;bottom:107%;height:50%;background:radial-gradient(ellipse at 50% 75%,white,#fff395 48%,#ff962e 80%);box-shadow:0 0 2cqw #ffb629,0 0 7cqw 2cqw #ffd776a6}
+.candles:after{content:'';position:absolute;height:2cqw;width:7cqw;left:-1.5cqw;bottom:-.8cqw;background:#ae40534a;border-radius:100%;z-index:-1}
+.out .candles{box-shadow:none}
+.date{position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);font:italic bold 5.7cqw/1.12 Georgia,serif;font-variant-numeric:lining-nums;color:#7d3545;letter-spacing:.04em;white-space:nowrap;background:linear-gradient(#fff9ec,#ffe5d6);padding:1.3cqw 4cqw;border:.45cqw solid #ffd29b;outline:.3cqw solid #fff7e7;border-radius:60% / 80%;box-shadow:0 1cqw 1.8cqw #80252d55;text-shadow:0 1px white}
+.frame{width:fit-content;max-width:94%;padding:9px 9px 19px}
+.frame img{display:block;width:auto;max-width:100%;max-height:56svh;background:transparent}
+.frame b{font-size:38px;top:-23px}
+.frame b+b{bottom:-10px}
+.duo{display:flex;justify-content:center;align-items:center;gap:4%;margin:34px auto 24px}
+.duo figure{margin:0;width:43%;padding:9px;background:#fff;box-shadow:0 15px 30px var(--glow);transform:rotate(-4deg)}
+.duo figure+figure{transform:rotate(4deg) translateY(3%);margin-left:1%}
+.duo .frame{background:none;transform:none;box-shadow:none;width:100%;max-width:100%;padding:0}
+.duo .frame img{width:100%;max-height:40svh}
+.duo .frame b{display:none}
+figcaption{font:italic 18px/1.45 Georgia,'Noto Serif Khmer',serif;min-height:3em;padding:8px 0 0}
+.sand{width:95%;border-radius:4px;background:#fff;transform:rotate(-3deg);padding:10px;box-shadow:0 15px 42px #29163542}
+.sand img{width:100%;display:block;object-fit:contain}
+.festive{display:grid;grid-template-columns:46% 54%;align-items:center;width:100%}
+.festive .frame{width:100%;position:relative;transform:rotate(3deg);max-width:100%}
+.festive img{max-height:50svh}
+.festive .frame:only-child,.festive>.art:only-child{grid-column:1/-1}
+.festive .art{width:112%;position:relative;left:-7%}
+[data-step="3"] .letter .primary{display:flex;margin-left:auto}
+[data-step="2"] .books{margin:5px auto}
+[data-step="2"] .hand{margin:10px auto}
+[data-step="8"] h2{font-size:clamp(31px,3vw,46px)}
+[data-step="8"] .hand{font-size:20px}
+@media(max-width:800px){
+  .cake{width:min(88vw,43svh)}
+  .frame img{max-height:39svh}
+  .duo figure{width:46%;padding:5px}
+  .duo{max-width:540px}
+  figcaption{font-size:14px}
+  .festive{max-width:370px}
+  .sand{width:min(88%,360px)}
+  [data-step="8"] .copy{padding:18px}
+  [data-step="2"] .books{scale:.7;margin:-26px auto}
+}
+@media(prefers-reduced-motion:reduce){.out .candles i:before{opacity:0}}

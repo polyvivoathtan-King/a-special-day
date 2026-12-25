@@ -9,8 +9,8 @@ function pref(key, fallback){
 let kh=pref('lang',settings.language)==='km';
 const t=(en,km)=>kh?km:en;
 const msg=n=>t(...messages[n]).replaceAll('LyMey',settings.nickname).replaceAll('Voath',settings.from);
-let step=0,page=0,idx=0,pick=-1,blown=false,motivation=-1,busy=false;
-let photos=[],song='',pending=true;
+let step=0,idx=0,pick=-1,blown=false,motivation=-1,busy=false;
+let sand="",privateError=false,photos=[],song='',pending=true;
 const audio=new Audio();
 audio.loop=true;audio.volume=settings.volume;
 const sound=$('#sound'),mute=$('#mute');
@@ -29,6 +29,29 @@ audio.onerror=()=>{song='';musicLabels()};
 sound.onclick=()=>{if(audio.paused)play();else{requested=false;audio.pause()}};
 mute.onclick=()=>{audio.muted=!audio.muted;musicLabels()};
 
+// The shared URL fragment stays in the browser. The repository contains ciphertext.
+async function openKeepsake(){
+  const token=url.hash.slice(1);
+  if(!token)return;
+  try{
+    const secret=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey('raw',secret,'AES-GCM',false,['decrypt']);
+    const response=await fetch('december.bin?v=dec03b');
+    if(!response.ok)throw Error('Missing keepsake');
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+    const data=JSON.parse(new TextDecoder().decode(clear));
+    const pictures=await Promise.all(data.photos.map(async base64=>{
+      const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+      const src=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+      const img=new Image();img.src=src;await img.decode();return src;
+    }));
+    Object.assign(messages,data.notes);
+    photos=pictures.slice(0,2);
+    sand=pictures[2];
+  }catch{privateError=true}
+  pending=false;render();
+}
 // GitHub Pages generates the list during deployment. No guesses about filenames.
 async function loadMedia(){
   let paths=[];
@@ -43,6 +66,7 @@ async function loadMedia(){
   const track=tracks.find(f=>/\/song\.mp3$/i.test(f.path))||tracks[0];
   song=settings.song||(track?src(track):'');
   if(song){audio.src=song;musicLabels();if(requested)play()}
+  if(url.hash)return;
   const files=settings.photos.length?settings.photos:paths.filter(f=>/^\/photos\/.*\.(jpe?g|png|webp)$/i.test(f.path)).map(src);
   const ready=new Set();
   await Promise.all(files.map(path=>new Promise(done=>{
@@ -121,22 +145,12 @@ const text=s=>s.split('\n').map((p,i)=>'<p style="--delay:'+i*90+'ms">'+p+'</p>'
 const split=(a,b)=>'<div class="split"><div class="visual">'+a+'</div><div class="copy">'+b+'</div></div>';
 const note=(s)=>'<div class="hand">'+s+'</div>';
 const books='<div class="books" aria-hidden="true"><i>🎓</i><b></b><b></b><b></b>✎</div>';
-const cake=()=>'<div class="cake '+(blown?'out':'')+'">'+art('cake')+'<div class="candles">'+('<i></i>'.repeat(3))+'</div></div>';
+const keepsake=()=>'<button class="sand" data-act="zoom"><img src="'+sand+'" alt="'+t('Birthday message in the sand','ពាក្យជូនពរថ្ងៃកំណើតលើខ្សាច់')+'"></button>';
+const cake=()=>'<div class="cake '+(blown?'out':'')+'">'+art('cake')+'<div class="candles"><i></i></div><div class="date">3.12.2026</div></div>';
 const galleryNav=()=>photos.length<2?'':'<div class="row">'+action('prev','‹')+(idx+1)+' / '+photos.length+action('more','›')+'</div>';
 const giftLabels=()=>[t('Something I wish for you','អ្វីដែលខ្ញុំប្រាថ្នាសម្រាប់អ្នក'),t('Something I like about you','អ្វីដែលខ្ញុំចូលចិត្តពីអ្នក'),t('Something I haven’t told you','អ្វីដែលខ្ញុំមិនទាន់ប្រាប់អ្នក')];
-const chunks={2:[0,4,7,10],3:[0,4,7,10],8:[0,4,8]};
 function paper(n){
-  const cuts=chunks[step],last=page===cuts.length-2;
-  const lines=msg(n).split('\n').slice(cuts[page],cuts[page+1]);
-  let end='';
-  if(last&&step===3)end=note(msg(23));
-  if(last&&step===8)end=note(msg(48))+'<p>'+msg(49)+'</p>';
-  return '<article>'+text(lines.join('\n'))+end+'</article>';
-}
-function turn(){
-  const last=chunks[step].length-2;
-  return '<div class="row">'+(page?action('earlier','←'):'')+'<small>'+(page+1)+' / '+(last+1)+'</small>'+
-    (page===last?next(step===8?msg(50):undefined):action('page',t('Read on','អានបន្ត')+' →','primary')+action('skip',t('Skip','រំលង'),'plain'))+'</div>';
+  return '<article>'+text(msg(n))+'</article>';
 }
 function render(){
   document.documentElement.lang=t('en','km');
@@ -160,12 +174,17 @@ function render(){
       html=split(photos.length?photo():cake(),'<small>'+t(...settings.birthday)+' · '+settings.name+'</small>'+title(4)+text(msg(5))+next(msg(6)));
       break;
     case 2:
-      html=split((photos.length?photo(Math.min(1,photos.length-1)):'')+books+note(motivation<0?msg(9):msg(motivation))+action('motivate',msg(10)+' ✧'),title(7)+paper(8)+turn());
+      html=split(books+note(motivation<0?msg(9):msg(motivation))+action('motivate',msg(10)+' ✧'),title(7)+paper(8)+next());
       break;
     case 3:
-      html='<div class="letter">'+title(21)+paper(22)+turn()+'</div>';
+      html='<div class="letter">'+title(21)+paper(22)+note(msg(23))+next()+'</div>';
       break;
     case 4:
+      if(photos.length===2){
+        const pair=photos.map((_,i)=>'<figure>'+photo(i)+'<figcaption>'+msg(25+i)+'</figcaption></figure>').join('');
+        html='<div class="center">'+title(24)+'<div class="duo">'+pair+'</div>'+next()+'</div>';
+        break;
+      }
       html='<div class="center">'+title(24)+(photos.length?photo(idx)+note(msg(25+idx%10))+galleryNav():art('present')+note(pending?t('Finding your photos…','កំពុងរករូបថត…'):t('I hope you’re smiling right now.','សង្ឃឹមថាពេលនេះអ្នកកំពុងញញឹម។')))+next()+'</div>';
       break;
     case 5:
@@ -178,13 +197,14 @@ function render(){
       html=split('<div class="festive">'+art('tree')+(photos.length?photo(photos.length-1):'')+'</div>','<small>'+t(...settings.christmas)+'</small>'+title(43)+text(msg(44))+note(msg(45))+next());
       break;
     case 8:
-      html=split(photos.length?photo(photos[settings.favoritePhoto]?settings.favoritePhoto:0):art('present'),title(46)+paper(47)+turn());
+      html=split(sand?keepsake():(photos.length?photo():art('present')),title(46)+paper(47)+note(msg(48))+text(msg(49))+next(msg(50)));
   }
+  if(privateError&&step===0)html='<p role="alert">'+t('Please reopen the full link to see the photos.','សូមបើកតំណភ្ជាប់ពេញលេញម្តងទៀត ដើម្បីមើលរូបថត។')+'</p>'+html;
   stage.innerHTML='<section>'+html+'</section>';
   if($('.unbox'))$('.unbox').setAttribute('aria-label',t('Open gift','បើកកាដូ'));
 }
 function go(n){
-  page=0;step=n;
+  step=n;
   if(step>8){step=idx=0;blown=false;pick=motivation=-1;audio.pause();audio.currentTime=0;requested=false}
   render();window.scrollTo(0,0);
   if(step===8)celebrate();
@@ -198,7 +218,7 @@ let startX=0,swiped=false;
 stage.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;swiped=false},{passive:true});
 stage.addEventListener('touchend',e=>{
   const dx=e.changedTouches[0].clientX-startX;
-  if(step===4&&photos.length>1&&Math.abs(dx)>48){swiped=true;slide(dx<0?1:-1)}
+  if(step===4&&photos.length>2&&Math.abs(dx)>48){swiped=true;slide(dx<0?1:-1)}
 },{passive:true});
 const viewer=$('dialog');
 viewer.onclick=()=>viewer.close();
@@ -210,16 +230,22 @@ stage.onclick=e=>{
     $('dialog img').src=btn.querySelector('img').src;viewer.showModal();return;
   }
   if(act==='next'&&step===0){
+    if(privateError){location.reload();return}
+    if(url.hash&&pending){
+      btn.textContent=t('Opening…','កំពុងបើក…');
+      busy=true;
+      ready.then(()=>{busy=false;if(!privateError)go(1)});
+      play();return;
+    }
     play();busy=true;$('.unbox').classList.add('opening');celebrate();
     setTimeout(()=>{busy=false;go(1)},reduce?0:540);return;
   }
-  if(act==='next'||act==='skip')return go(step+1);
+  if(act==='next')return go(step+1);
   if(act==='prev'||act==='more')return slide(act==='more'?1:-1);
   if(act==='motivate'){
     let old=motivation;do{motivation=11+Math.floor(Math.random()*10)}while(motivation===old);
     $('.visual .hand').textContent=msg(motivation);return;
   }
-  if(act==='earlier'||act==='page'){page+=act==='page'?1:-1;window.scrollTo(0,0)}
   if(act==='blow'){blown=true;celebrate()}
   if(['0','1','2'].includes(act))pick=Number(act);
   render();
@@ -271,4 +297,4 @@ function draw(ms=0){
   if(!reduce)requestAnimationFrame(draw);
 }
 window.addEventListener('resize',()=>{fit();if(reduce)draw()});
-fit();draw();render();loadMedia();
+fit();draw();render();const ready=openKeepsake();loadMedia();

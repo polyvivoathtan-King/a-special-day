@@ -5,40 +5,40 @@ const messages = [
     "សួស្តី LyMey ♡"
   ],
   [
-    "I know I'm a little late, but I wanted to do something a little different for you.",
-    "ដឹងថាយឺតបន្តិចហើយ តែលើកនេះខ្ញុំចង់ធ្វើអ្វីប្លែកបន្តិចជូន LyMey។"
+    "I’m a little late, so I made you something you can keep.",
+    "ខ្ញុំមកយឺតបន្តិចហើយ ទើបចង់ធ្វើកាដូមួយឲ្យ LyMey ទុកជាអនុស្សាវរីយ៍។"
   ],
   [
-    "Something you can come back to whenever you need a little smile.",
-    "ពេលណាចង់ញញឹមបន្តិច អាចត្រឡប់មកបើកមើលម្តងទៀតបានណា។"
+    "Open it whenever you need a smile.",
+    "ពេលណាចង់ញញឹមបន្តិច បើកមើលបានណា។"
   ],
   [
-    "I made this for you",
-    "ខ្ញុំធ្វើនេះជូនអ្នក"
+    "Open your gift",
+    "បើកកាដូ"
   ],
   [
-    "Happy Belated Birthday, LyMey 🤍",
-    "រីករាយថ្ងៃកំណើតយឺតបន្តិចណា LyMey 🤍"
+    "Happy belated birthday, LyMey ♡",
+    "រីករាយថ្ងៃកំណើតយឺតបន្តិចណា LyMey ♡"
   ],
   [
-    "Sorry for being late, pretty girl.\nI hope this new chapter of your life brings you more happiness, more confidence, more beautiful memories and fewer things to worry about.\nI hope you get to experience all the little things you've been looking forward to.\nMay you always be surrounded by genuine people, good opportunities and reasons to smile.\nAnd most importantly, I hope you grow into someone you're genuinely proud of.",
-    "សុំទោសផងដែលខ្ញុំជូនពរយឺតណា ស្រីស្អាត។\nសូមឲ្យឆ្នាំថ្មីនៃជីវិតនេះ នាំមកឲ្យ LyMey នូវសុភមង្គល ទំនុកចិត្តលើខ្លួនឯង និងអនុស្សាវរីយ៍ល្អៗកាន់តែច្រើន ហើយមានរឿងត្រូវបារម្ភកាន់តែតិច។\nសង្ឃឹមថាអ្នកនឹងបានជួបរឿងតូចៗទាំងអស់ដែលអ្នកទន្ទឹងរង់ចាំ។\nសូមឲ្យអ្នកបានជួបមនុស្សស្មោះត្រង់ មានឱកាសល្អៗ និងមានរឿងឲ្យញញឹមជានិច្ច។\nសំខាន់បំផុត ខ្ញុំសង្ឃឹមថាអ្នកនឹងធំឡើងក្លាយជាមនុស្សម្នាក់ដែលអ្នកពិតជាមានមោទនភាពចំពោះខ្លួនឯង។"
+    "Sorry I missed December 3rd, pretty girl. I hope this year brings you more confidence, fewer worries and lots of little moments you’ll want to remember.\nI hope you find good people and new opportunities along the way. Most of all, I hope you’re proud of who you’re becoming.",
+    "សុំទោសណាស្រីស្អាត ដែលខ្ញុំខកខានមិនបានជូនពរនៅថ្ងៃទី ៣ ខែធ្នូ។ សូមឲ្យឆ្នាំនេះ LyMey កាន់តែជឿជាក់លើខ្លួនឯង មិនសូវមានរឿងបារម្ភ ហើយមានអនុស្សាវរីយ៍ល្អៗច្រើន។\nសូមឲ្យអ្នកបានជួបមនុស្សល្អៗ និងឱកាសថ្មីៗ។ សំខាន់បំផុត ខ្ញុំសង្ឃឹមថាអ្នកមានមោទនភាពចំពោះខ្លួនឯង។"
   ],
   [
-    "There's something else I want to tell you.",
-    "មានរឿងមួយទៀតចង់ប្រាប់"
+    "One wish for your future",
+    "ពាក្យជូនពរសម្រាប់ថ្ងៃអនាគត"
   ],
   [
     "To my favorite Grade 12 student ♡",
     "ជូនសិស្សថ្នាក់ទី ១២ ដែលខ្ញុំចូលចិត្តជាងគេ ♡"
   ],
   [
-    "I know Grade 12 isn't easy.\nThere will be days when you're tired, stressed or worried about whether you're doing enough.\nBut I hope you remember that you don't have to figure everything out at once.\nTake your time, keep learning and believe in what you're capable of.\nI really hope you pass your Bac II examination with the grade you've been dreaming of.\nI hope all those hours of studying, all the early mornings and all the effort you put in will be worth it.\nStudy hard, but please remember to rest too.\nYour health, your happiness and your peace of mind are just as important as your results.\nAnd whatever happens, I hope you're proud of yourself for how far you've come.\nI'm rooting for you, LyMey.",
-    "ខ្ញុំដឹងថារៀនថ្នាក់ទី ១២ មិនងាយស្រួលទេ។\nថ្ងៃខ្លះអ្នកប្រហែលជាហត់ តានតឹង ឬបារម្ភថាខ្លួនឯងខំប្រឹងគ្រប់គ្រាន់ហើយឬនៅ។\nចាំណា អ្នកមិនចាំបាច់រកចម្លើយឲ្យគ្រប់រឿងក្នុងពេលតែមួយទេ។\nធ្វើបន្តិចម្តងៗ បន្តរៀន ហើយជឿជាក់លើសមត្ថភាពខ្លួនឯង។\nខ្ញុំជូនពរឲ្យ LyMey ប្រឡងបាក់ឌុបជាប់ ទទួលបាននិទ្ទេសដែលខ្លួនស្រមៃចង់បាន។\nសង្ឃឹមថាពេលវេលាដែលអ្នកចំណាយលើការរៀន ការក្រោកពីព្រលឹម និងការខិតខំទាំងអស់ នឹងផ្តល់លទ្ធផលល្អសមនឹងការប្រឹងប្រែងរបស់អ្នក។\nខំរៀនណា តែកុំភ្លេចសម្រាកផង។\nសុខភាព ភាពសប្បាយរីករាយ និងភាពស្ងប់ក្នុងចិត្តរបស់អ្នក ក៏សំខាន់ដូចលទ្ធផលប្រឡងដែរ។\nទោះលទ្ធផលយ៉ាងណា សង្ឃឹមថាអ្នកមានមោទនភាពដែលបានដើរមកដល់ត្រង់នេះ។\nខ្ញុំនៅចាំលើកទឹកចិត្ត LyMey ជានិច្ច។"
+    "I know Grade 12 can feel like a lot. Take it one lesson at a time. I hope all those early mornings pay off and you get the Bac II grade you’ve been working for.\nWhatever the result, be proud of how far you’ve come. I’m rooting for you every step of the way.",
+    "ខ្ញុំដឹងថាថ្នាក់ទី ១២ មិនងាយស្រួលទេ។ រៀនមួយមេរៀនម្តងៗណា។ សូមឲ្យការខំក្រោករៀនពីព្រលឹមទទួលបានផលល្អ ហើយប្រឡងបាក់ឌុបជាប់បាននិទ្ទេសដូចបំណង។\nទោះលទ្ធផលយ៉ាងណា ក៏ត្រូវមានមោទនភាពដែលខ្លួនបានខំមកដល់ត្រង់នេះ។ ខ្ញុំតែងតែលើកទឹកចិត្តអ្នកជានិច្ច។"
   ],
   [
-    "Future successful girl in progress.",
-    "ស្រីស្អាតកំពុងឈានទៅរកភាពជោគជ័យ"
+    "Future graduate ♡",
+    "អនាគតម្ចាស់សញ្ញាបត្រ ♡"
   ],
   [
     "Tap for a little motivation",
@@ -85,28 +85,28 @@ const messages = [
     "អ្នកធ្វើបាន។ ខ្ញុំជឿជាក់លើអ្នក។"
   ],
   [
-    "Just a few things I hope you remember.",
-    "មានរឿងពីរបីដែលខ្ញុំចង់ឲ្យអ្នកចងចាំ។"
+    "A little note for you",
+    "សំបុត្រខ្លីមួយជូន LyMey"
   ],
   [
-    "Please take good care of yourself.\nEat properly, drink enough water and don't stay up too late every night.\nDon't be too hard on yourself when things don't go the way you planned.\nYou don't always have to be strong. It's okay to have bad days, to feel tired and to take a little break.\nPlease don't lose yourself trying to make other people happy.\nDon't let someone's opinion make you question your worth, and don't give up on your dreams just because someone doesn't believe in you.\nChoose people who respect you, appreciate you and make you feel comfortable being yourself.\nProtect your peace, enjoy your youth and give yourself the same kindness you give others.\nThere's so much more waiting for you in life, and I genuinely hope you get to experience the best of it.\nYou deserve to be happy too.",
-    "ថែខ្លួនឯងឲ្យបានល្អណា។\nញ៉ាំបាយឲ្យទៀងពេល ផឹកទឹកឲ្យគ្រប់ ហើយកុំចូលគេងយប់ជ្រៅពេករាល់ថ្ងៃ។\nបើមានរឿងមិនដូចបំណង កុំបន្ទោសខ្លួនឯងខ្លាំងពេក។\nអ្នកមិនចាំបាច់រឹងមាំគ្រប់ពេលទេ។ ថ្ងៃខ្លះមិនសូវល្អ មានអារម្មណ៍ហត់ ចង់សម្រាកបន្តិចក៏មិនអីដែរ។\nកុំបាត់បង់ភាពជាខ្លួនឯង ព្រោះតែចង់ផ្គាប់ចិត្តអ្នកដទៃ។\nកុំឲ្យសម្តីអ្នកដទៃធ្វើឲ្យអ្នកសង្ស័យពីតម្លៃខ្លួនឯង ហើយកុំបោះបង់ក្តីស្រមៃ គ្រាន់តែព្រោះមានអ្នកមិនជឿលើអ្នក។\nនៅក្បែរមនុស្សដែលគោរព ឲ្យតម្លៃ និងធ្វើឲ្យអ្នកអាចធ្វើជាខ្លួនឯងដោយស្រួលចិត្ត។\nរក្សាចិត្តឲ្យស្ងប់ រីករាយនឹងវ័យយុវវ័យ ហើយចេះស្រឡាញ់ថ្នាក់ថ្នមខ្លួនឯង ដូចដែលអ្នកធ្វើចំពោះអ្នកដទៃ។\nនៅមានរឿងជាច្រើនកំពុងរង់ចាំអ្នក ហើយខ្ញុំពិតជាសង្ឃឹមថាអ្នកនឹងបានជួបរឿងល្អៗបំផុត។\nអ្នកក៏សមនឹងទទួលបានសុភមង្គលដែរ។"
+    "I really enjoy talking to you. Thank you for making time for me, even on busy days.\nTake care of yourself, too. Eat well, get some sleep and give yourself a break when you need one.",
+    "ខ្ញុំពិតជាចូលចិត្តនិយាយជាមួយ LyMey។ អរគុណដែលតែងតែឆ្លៀតពេលឲ្យខ្ញុំ ទោះជារវល់ក៏ដោយ។\nថែខ្លួនផងណា។ ញ៉ាំបាយឲ្យទៀងពេល គេងឲ្យគ្រប់ ហើយហត់ក៏សម្រាកខ្លះទៅ។"
   ],
   [
-    "Someone who's quietly cheering for you, Voath.",
-    "ពីមនុស្សម្នាក់ដែលតែងលើកទឹកចិត្តអ្នកស្ងាត់ៗ Voath"
+    "With care, Voath ♡",
+    "ពី Voath ♡"
   ],
   [
-    "Okay, can we talk about how pretty you are?",
-    "សុំសួរបន្តិច ម៉េចក៏ស្អាតម្ល៉េះ?"
+    "Two favorites ♡",
+    "រូបពីរដែលខ្ញុំចូលចិត្ត ♡"
   ],
   [
-    "This one deserves to be framed.",
-    "រូបនេះគួរតែដាក់ស៊ុមហើយ។"
+    "Pink really suits you.",
+    "ពណ៌ផ្កាឈូកសមនឹងអ្នកណាស់។"
   ],
   [
-    "Okay, you're actually really pretty.",
-    "មើលទៅ ពិតជាស្អាតមែន។"
+    "That wink made me smile.",
+    "ឃើញអ្នកញាក់ភ្នែកបែបនេះ ខ្ញុំក៏ញញឹមតាម។"
   ],
   [
     "I think this might be my favorite.",
@@ -141,56 +141,56 @@ const messages = [
     "មែនហើយ ខ្ញុំមើលរូបទាំងនេះអស់ហើយ ដើម្បីធ្វើគេហទំព័រនេះ។"
   ],
   [
-    "Wait, you haven't made a wish yet.",
-    "ចាំបន្តិច អ្នកមិនទាន់ផ្សងប្រាថ្នាទេ។"
+    "Make a wish, LyMey.",
+    "ផ្សងប្រាថ្នាមួយណា LyMey។"
   ],
   [
-    "Close your eyes for a moment and think about something you really want.",
-    "បិទភ្នែកមួយភ្លែត ហើយនឹកដល់អ្វីមួយដែលអ្នកពិតជាចង់បាន។"
+    "Close your eyes for a second. This one’s just for you.",
+    "បិទភ្នែកមួយភ្លែតណា។ បំណងនេះសម្រាប់តែអ្នកប៉ុណ្ណោះ។"
   ],
   [
-    "Blow out the candles",
+    "Blow out the candle",
     "ផ្លុំពន្លត់ទៀន"
   ],
   [
-    "I don't know what you wished for, but I really hope it happens.",
-    "ខ្ញុំមិនដឹងថាអ្នកផ្សងអ្វីទេ តែខ្ញុំសង្ឃឹមថាវានឹងក្លាយជាការពិត។"
+    "I hope it comes true.",
+    "សូមឲ្យបំណងនោះក្លាយជាការពិត។"
   ],
   [
-    "And if it's something you've been working hard for, don't give up on it, okay?",
-    "បើវាជាអ្វីដែលអ្នកខំប្រឹងធ្វើកន្លងមក កុំបោះបង់ណា។"
+    "If it takes time, keep going. I’m cheering for you.",
+    "ទោះត្រូវចំណាយពេលយូរបន្តិច ក៏កុំបោះបង់ណា។ ខ្ញុំនៅចាំលើកទឹកចិត្តអ្នក។"
   ],
   [
-    "I hope you become successful enough to give yourself the life you've always wanted and make your family proud.\nI hope you get to travel to beautiful places, buy the things you love and live a life that feels right for you.",
-    "ខ្ញុំសង្ឃឹមថាអ្នកនឹងជោគជ័យ អាចរស់នៅតាមបែបដែលអ្នកតែងតែចង់បាន ហើយធ្វើឲ្យគ្រួសារមានមោទនភាព។\nសូមឲ្យអ្នកបានធ្វើដំណើរទៅកន្លែងស្អាតៗ ទិញអ្វីដែលអ្នកចូលចិត្ត និងរស់នៅតាមបែបដែលស័ក្តិសមនឹងអ្នក។"
+    "I hope you earn enough to take your family on trips, treat yourself and still have plenty left over. ♡",
+    "សូមឲ្យអ្នករកលុយបានច្រើន នាំគ្រួសារដើរលេង ទិញអ្វីដែលខ្លួនចូលចិត្ត ហើយនៅសល់លុយសន្សំច្រើនទៀត។ ♡"
   ],
   [
-    "I like how talking to you can make an ordinary day feel a little better.\nAnd honestly, I think your smile is a little too cute sometimes.",
-    "ខ្ញុំចូលចិត្តត្រង់ថា គ្រាន់តែបាននិយាយជាមួយអ្នក ថ្ងៃធម្មតាមួយក៏ល្អជាងមុនបន្តិចដែរ។\nនិយាយតាមត្រង់ ពេលខ្លះអ្នកញញឹមគួរឲ្យស្រឡាញ់ពេកហើយ។"
+    "I like how a little chat with you can turn my whole day around.",
+    "ខ្ញុំចូលចិត្តត្រង់ថា គ្រាន់តែបាននិយាយជាមួយអ្នកបន្តិច ក៏ធ្វើឲ្យខ្ញុំសប្បាយចិត្តពេញមួយថ្ងៃ។"
   ],
   [
-    "Sometimes I see something funny and immediately think about sending it to you.\nI guess I just enjoy having you around a little more than I expected.",
-    "ពេលខ្លះឃើញអីកំប្លែងបន្តិច ខ្ញុំនឹកចង់ផ្ញើទៅអ្នកភ្លាម។\nប្រហែលជាខ្ញុំចូលចិត្តមានអ្នកនៅក្បែរ លើសពីអ្វីដែលខ្ញុំគិតបន្តិចហើយ។"
+    "Sometimes I see something funny and my first thought is, “I have to send this to LyMey.”",
+    "ពេលខ្លះឃើញអីកំប្លែងបន្តិច រឿងដំបូងដែលខ្ញុំគិតគឺ «ត្រូវតែផ្ញើឲ្យ LyMey មើលហើយ»។"
   ],
   [
     "Merry Christmas, LyMey 🎄",
     "រីករាយបុណ្យណូអែល LyMey 🎄"
   ],
   [
-    "I hope the remaining days of December are filled with good food, good memories and people who make you laugh.\nI hope the coming year brings you closer to your dreams, gives you more confidence and introduces you to beautiful opportunities.\nMay your worries become smaller, your happiness become greater and your efforts finally pay off.\nEnjoy your Christmas, take lots of pictures, eat something delicious and don't forget to save a little time for yourself.",
-    "សូមឲ្យថ្ងៃដែលនៅសល់ក្នុងខែធ្នូនេះ មានអាហារឆ្ងាញ់ៗ អនុស្សាវរីយ៍ល្អៗ និងមនុស្សដែលធ្វើឲ្យអ្នកសើចសប្បាយ។\nសូមឲ្យឆ្នាំថ្មីនាំអ្នកឲ្យកាន់តែជិតក្តីស្រមៃ មានទំនុកចិត្តលើខ្លួនឯង និងបានជួបឱកាសល្អៗ។\nសូមឲ្យក្តីបារម្ភកាន់តែតិច សុភមង្គលកាន់តែច្រើន ហើយការខិតខំរបស់អ្នកទទួលបានផ្លែផ្កា។\nរីករាយថ្ងៃណូអែលណា ថតរូបឲ្យបានច្រើន ញ៉ាំអីឆ្ងាញ់ៗ ហើយកុំភ្លេចទុកពេលឲ្យខ្លួនឯងផង។"
+    "I hope the last few days of December are full of good food, long laughs and a little time to yourself.\nMay next year bring you new opportunities and take you a little closer to the life you want.",
+    "សូមឲ្យប៉ុន្មានថ្ងៃចុងក្រោយនៃខែធ្នូនេះ មានអាហារឆ្ងាញ់ៗ សំណើចច្រើន ហើយមានពេលសម្រាប់ខ្លួនឯងខ្លះផង។\nសូមឲ្យឆ្នាំក្រោយនាំឱកាសថ្មីៗមកឲ្យអ្នក ហើយនាំអ្នកកាន់តែជិតជីវិតដែលអ្នកប្រាថ្នា។"
   ],
   [
-    "And hopefully, I'll still get to annoy you a little next year too.",
-    "សង្ឃឹមថាឆ្នាំក្រោយ ខ្ញុំនៅតែអាចរំខាន LyMey លេងបន្តិចទៀត។"
+    "Save a little Christmas cake for me?",
+    "ទុកនំខេកណូអែលឲ្យខ្ញុំមួយដុំផងបានអត់?"
   ],
   [
     "One last thing, LyMey.",
     "រឿងចុងក្រោយមួយទៀតណា LyMey។"
   ],
   [
-    "I hope you know that you don't have to be perfect to be appreciated.\nYou don't have to achieve everything before you deserve to be happy.\nI hope you succeed in your studies, pass your Bac II examination, make your family proud and become the person you've always wanted to be.\nBut even while you're working toward all those things, please remember to enjoy being you.\nI genuinely enjoy talking to you, and I'm glad I got to know you.\nI could have simply sent you a birthday message.\nBut I thought you deserved something a little more special.\nSo here we are.",
-    "អ្នកមិនចាំបាច់ល្អឥតខ្ចោះ ទើបមានអ្នកឲ្យតម្លៃទេ។\nអ្នកមិនចាំបាច់សម្រេចគ្រប់យ៉ាងសិន ទើបសមនឹងទទួលបានសុភមង្គលទេ។\nខ្ញុំជូនពរឲ្យអ្នកជោគជ័យក្នុងការសិក្សា ប្រឡងបាក់ឌុបជាប់ ធ្វើឲ្យគ្រួសារមានមោទនភាព ហើយក្លាយជាមនុស្សដែលអ្នកចង់ក្លាយជា។\nតែក្នុងពេលដែលអ្នកកំពុងខំប្រឹង កុំភ្លេចរីករាយនឹងការធ្វើជាខ្លួនឯងណា។\nខ្ញុំពិតជាចូលចិត្តនិយាយជាមួយអ្នក ហើយខ្ញុំសប្បាយចិត្តដែលបានស្គាល់អ្នក។\nតាមពិត ខ្ញុំអាចផ្ញើត្រឹមសារជូនពរថ្ងៃកំណើតមួយក៏បាន។\nតែខ្ញុំគិតថាអ្នកសមនឹងទទួលបានអ្វីដែលពិសេសជាងនេះបន្តិច។\nហ្នឹងហើយ ទើបមានកាដូនេះ។"
+    "You don’t have to be perfect or make everyone happy. Keep the people who let you be yourself close, and be as kind to yourself as you are to them.\nI’m glad I got to know you. I could’ve sent a text, but I wanted you to have something you could keep.",
+    "អ្នកមិនចាំបាច់ល្អឥតខ្ចោះ ឬផ្គាប់ចិត្តមនុស្សគ្រប់គ្នាទេ។ នៅក្បែរមនុស្សដែលឲ្យអ្នកធ្វើជាខ្លួនឯង ហើយចេះថ្នាក់ថ្នមខ្លួនឯងដូចដែលអ្នកធ្វើចំពោះគេផង។\nខ្ញុំសប្បាយចិត្តដែលបានស្គាល់ LyMey។ តាមពិតគ្រាន់តែផ្ញើសារមួយក៏បាន តែខ្ញុំចង់ឲ្យអ្នកមានកាដូមួយទុកជាអនុស្សាវរីយ៍។"
   ],
   [
     "Happy Birthday & Merry Christmas, LyMey ♡",
