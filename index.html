@@ -6,16 +6,26 @@
 
   <meta name="robots" content="noindex,nofollow">
   <title>For LyMey · A December wish</title>
-  <link rel="stylesheet" href="style.css?v=rose2">
-  <script src="script.js?v=rose2" defer></script>
+  <link rel="stylesheet" href="style.css?v=colors3">
+  <script src="script.js?v=colors3" defer></script>
 </head>
 <body>
   <header>
-    <span><svg viewBox="0 0 32 32"><path d="M16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16Q15 15 16 1ZM5 3v6M2 6h6m18 17v6m-3-3h6"/></svg>December wishes</span>
+    <span><svg viewBox="0 0 32 32"><path d="M16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16Q15 15 16 1ZM5 3v6M2 6h6m18 17v6m-3-3h6"/></svg><strong id="brand">December wishes</strong></span>
     <nav>
-      <button id="lang"></button>
+      <div class="langs">
+        <button id="english" lang="en">English</button>
+        <button id="khmer" lang="km">ខ្មែរ</button>
+      </div>
+      <button id="palette" aria-expanded="false" aria-controls="chooser"><i></i><strong></strong></button>
       <button id="sound" aria-label="Toggle sound"></button>
     </nav>
+    <aside id="chooser" hidden>
+      <div class="panel-title"><strong id="choose"></strong><button id="close">×</button></div>
+      <div id="choices"></div>
+      <button id="copy"></button>
+      <input readonly hidden id="link">
+    </aside>
   </header>
   <main id="stage" aria-live="polite"></main>
   <footer><span>03 Dec　<b>✧</b>　25 Dec</span><span>Made with <b>♡</b> by Voath</span></footer>
