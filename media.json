@@ -1,0 +1,6 @@
+---
+layout: null
+---
+[
+{% for f in site.static_files %}{% assign folder = f.path | split: '/' %}{% if folder[1] == 'photos' or folder[1] == 'music' %}{"path":{{ f.path | jsonify }},"version":"{{ f.modified_time | date: '%s' }}"},{% endif %}{% endfor %}
+null]

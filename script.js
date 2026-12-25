@@ -1,84 +1,71 @@
-// Put your own files in the music and photos folders, then reload the page.
-// For different names, edit the paths below. Missing files are skipped.
-const songPath = "music/song.mp3";
-const photoPaths = [
-  "photos/1.jpg", "photos/2.jpg", "photos/3.jpg", "photos/4.jpg",
-  "photos/5.jpg", "photos/6.jpg", "photos/7.jpg", "photos/8.jpg",
-  "photos/9.jpg", "photos/10.jpg"
-];
-
-const gift = "gift.webp";
-const media = { photos: [], song: songPath };
-const audio = new Audio();
-audio.loop = true;
-audio.preload = "metadata";
-audio.addEventListener("error", () => {
-  media.song = "";
-});
-audio.src = songPath;
-
-// Preserve the order of photos even when they load at different speeds.
-const available = new Set();
-for (const path of photoPaths) {
-  const image = new Image();
-  image.onload = () => {
-    available.add(path);
-    if (step < 2) {
-      media.photos = photoPaths.filter(file => available.has(file));
-      if (step === 1 && media.photos.length === 1) render();
-    }
-  };
-  image.src = path;
+'use strict';
+const $ = q => document.querySelector(q);
+const stage=$('#stage'), url=new URL(location.href);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pref(key, fallback){
+  try{return url.searchParams.get(key)||localStorage.getItem('dec-'+key)||fallback}
+  catch{return url.searchParams.get(key)||fallback}
 }
-
-// Card navigation and language
-const $=q=>document.querySelector(q),stage=$('#stage'),sound=$('#sound');
-const url = new URL(location.href);
-let kh=url.searchParams.get('lang') === 'km',step=0,idx=0,opened=false,blown=false,picks=new Set(),pick=-1,quiet=false,ctx;
-
+let kh=pref('lang',settings.language)==='km';
 const t=(en,km)=>kh?km:en;
-const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
-const heart=icon('M12 22C-8 8 5 -3 12 6C20 -4 32 8 12 22Z'),arrow=icon('M3 12h17m-7-7 7 7-7 7'),box=icon('M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C0 8 5 -4 12 8C19 -4 24 8 12 8');
-const next=(label)=>'<button class="cta" data-act="next">'+(step===0?box:'')+label+arrow+'</button>';
-function chime(i){
- if(quiet||media.song)return;
- try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.value=[660,880,990,1175,1320][i%5];g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.09,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+1.7);o.connect(g).connect(ctx.destination);o.start();o.stop(n+1.8)}catch{}
+const msg=n=>t(...messages[n]).replaceAll('LyMey',settings.nickname).replaceAll('Voath',settings.from);
+let step=0,page=0,idx=0,pick=-1,blown=false,motivation=-1,busy=false;
+let photos=[],song='',pending=true;
+const audio=new Audio();
+audio.loop=true;audio.volume=settings.volume;
+const sound=$('#sound'),mute=$('#mute');
+let requested=false;
+function musicLabels(){
+  sound.hidden=!song;
+  mute.hidden=!song;
+  sound.textContent=audio.paused?'♫':'Ⅱ';
+  sound.setAttribute('aria-label',audio.paused?t('Play music','ចាក់តន្ត្រី'):t('Pause music','ផ្អាកតន្ត្រី'));
+  mute.textContent=audio.muted?'♩×':'♩';
+  mute.setAttribute('aria-label',audio.muted?t('Unmute','បើកសំឡេង'):t('Mute','បិទសំឡេង'));
 }
-function music(){
-  if (quiet || !media.song) {
-    audio.pause();
-    return;
-  }
-  audio.play().catch(error => {
-    if (error.name === "NotSupportedError") media.song = "";
-    if (error.name === "NotAllowedError") {
-      quiet = true;
-      controls();
-    }
-  });}
-function controls(){
- $('#english').setAttribute('aria-pressed', !kh);
- $('#khmer').setAttribute('aria-pressed', kh);
- $('#brand').textContent=t('December wishes','ពាក្យជូនពរខែធ្នូ');
- $('footer').innerHTML=t('<span>03 Dec　<b>✧</b>　25 Dec</span><span>Made with <b>♡</b> by Voath</span>', '<span>៣ ធ្នូ　<b>✧</b>　២៥ ធ្នូ</span><span>ធ្វើដោយក្តីស្រឡាញ់ពី Voath ♡</span>');
- sound.setAttribute('aria-label',t('Toggle sound','បើក ឬបិទសំឡេង'));
- paletteLabels();
- sound.innerHTML=icon('M3 9h4l5-4v14l-5-4H3z'+(quiet?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8m3-11q6 7 0 14'));sound.setAttribute('aria-pressed',!quiet)
-}
-sound.onclick=()=>{quiet=!quiet;music();chime(1);controls()};
+function play(){requested=true;if(song)audio.play().catch(musicLabels)}
+audio.onpause=audio.onplay=musicLabels;
+audio.onerror=()=>{song='';musicLabels()};
+sound.onclick=()=>{if(audio.paused)play();else{requested=false;audio.pause()}};
+mute.onclick=()=>{audio.muted=!audio.muted;musicLabels()};
 
-// Name, Khmer label, background hue and gift ribbon rotation
-const themes = [
-  ['Pink','ផ្កាឈូក',334,-69], ['Red','ក្រហម',355,-44], ['Peach','ប៉េស',18,-22],
-  ['Gold','មាស',44,0], ['Lime','បៃតងខ្ចី',85,42], ['Emerald','បៃតង',145,95],
-  ['Mint','បៃតងមីន',169,126], ['Sky','ផ្ទៃមេឃ',195,149], ['Blue','ខៀវ',218,176],
-  ['Indigo','ខៀវចាស់',240,201], ['Lilac','ស្វាយខ្ចី',270,228], ['Orchid','ស្វាយ',302,256]
-];
-let theme = themes.find(row=>row[0].toLowerCase()===url.searchParams.get('color')) || themes[0];
+// GitHub Pages generates the list during deployment. No guesses about filenames.
+async function loadMedia(){
+  let paths=[];
+  if(location.protocol!=='file:'){
+    try{
+      const response=await fetch('media.json',{cache:'no-store'});
+      paths=(await response.json()).filter(Boolean).sort((a,b)=>a.path.localeCompare(b.path,'en',{numeric:true}));
+    }catch{}
+  }
+  const src=f=>f.path.split('/').slice(1).map(encodeURIComponent).join('/')+'?v='+f.version;
+  const tracks=paths.filter(f=>/^\/music\/.*\.mp3$/i.test(f.path));
+  const track=tracks.find(f=>/\/song\.mp3$/i.test(f.path))||tracks[0];
+  song=settings.song||(track?src(track):'');
+  if(song){audio.src=song;musicLabels();if(requested)play()}
+  const files=settings.photos.length?settings.photos:paths.filter(f=>/^\/photos\/.*\.(jpe?g|png|webp)$/i.test(f.path)).map(src);
+  const ready=new Set();
+  await Promise.all(files.map(path=>new Promise(done=>{
+    const img=new Image();
+    img.onload=()=>{
+      const selected=photos[idx];
+      ready.add(path);
+      photos=files.filter(f=>ready.has(f));
+      idx=Math.max(0,photos.indexOf(selected));
+      if([1,2,4,7,8].includes(step))render();
+      done();
+    };
+    img.onerror=()=>done();
+    img.src=path;
+  })));
+  pending=false;
+  if(step===4)render();
+}
+let theme = themes.find(row=>row[0].toLowerCase()===pref('color',settings.color)) || themes[0];
 const panel=$('#chooser'), palette=$('#palette');
 function applyTheme() {
   document.body.style.setProperty('--hue',theme[2]);
-  document.body.style.setProperty('--ribbon',theme[3]+'deg');
+  document.body.style.setProperty('--ribbon',(theme[3]+69)+'deg');
 }
 function paletteLabels() {
   $('#palette strong').textContent=t('Colors','ពណ៌');
@@ -95,6 +82,7 @@ function showColors(open) {
   palette.setAttribute('aria-expanded',open);
 }
 function saveChoice(){
+  try{localStorage.setItem('dec-lang',kh?'km':'en');localStorage.setItem('dec-color',theme[0].toLowerCase())}catch{}
   url.searchParams.set('color',theme[0].toLowerCase());
   url.searchParams.set('lang',kh?'km':'en');
   try{history.replaceState(null,'',url.href)}catch{}
@@ -124,75 +112,163 @@ $('#copy').onclick=async()=>{
 $('#english').onclick=()=>{kh=false;saveChoice();render()};
 $('#khmer').onclick=()=>{kh=true;saveChoice();render()};
 applyTheme();
-
-// Each case shows one screen of the card.
+const action=(act,label,cls='')=>'<button class="'+cls+'" data-act="'+act+'">'+label+'</button>';
+const next=(label=t('Next','បន្ត'))=>action('next',label+' <span>→</span>','primary');
+const photo=(index=0)=>'<button class="frame" data-act="zoom"><img src="'+photos[index]+'" alt="'+settings.nickname+'"><b>✿</b><b>❀</b></button>';
+const art=(name)=>'<img class="art '+name+'" src="'+name+'.webp" alt="">';
+const title=n=>'<h2>'+msg(n)+'</h2>';
+const text=s=>s.split('\n').map((p,i)=>'<p style="--delay:'+i*90+'ms">'+p+'</p>').join('');
+const split=(a,b)=>'<div class="split"><div class="visual">'+a+'</div><div class="copy">'+b+'</div></div>';
+const note=(s)=>'<div class="hand">'+s+'</div>';
+const books='<div class="books" aria-hidden="true"><i>🎓</i><b></b><b></b><b></b>✎</div>';
+const cake=()=>'<div class="cake '+(blown?'out':'')+'">'+art('cake')+'<div class="candles">'+('<i></i>'.repeat(3))+'</div></div>';
+const galleryNav=()=>photos.length<2?'':'<div class="row">'+action('prev','‹')+(idx+1)+' / '+photos.length+action('more','›')+'</div>';
+const giftLabels=()=>[t('Something I wish for you','អ្វីដែលខ្ញុំប្រាថ្នាសម្រាប់អ្នក'),t('Something I like about you','អ្វីដែលខ្ញុំចូលចិត្តពីអ្នក'),t('Something I haven’t told you','អ្វីដែលខ្ញុំមិនទាន់ប្រាប់អ្នក')];
+const chunks={2:[0,4,7,10],3:[0,4,7,10],8:[0,4,8]};
+function paper(n){
+  const cuts=chunks[step],last=page===cuts.length-2;
+  const lines=msg(n).split('\n').slice(cuts[page],cuts[page+1]);
+  let end='';
+  if(last&&step===3)end=note(msg(23));
+  if(last&&step===8)end=note(msg(48))+'<p>'+msg(49)+'</p>';
+  return '<article>'+text(lines.join('\n'))+end+'</article>';
+}
+function turn(){
+  const last=chunks[step].length-2;
+  return '<div class="row">'+(page?action('earlier','←'):'')+'<small>'+(page+1)+' / '+(last+1)+'</small>'+
+    (page===last?next(step===8?msg(50):undefined):action('page',t('Read on','អានបន្ត')+' →','primary')+action('skip',t('Skip','រំលង'),'plain'))+'</div>';
+}
 function render(){
- document.documentElement.lang=t('en','km');controls();
- let html='',cls='';
- switch(step){
+  document.documentElement.lang=t('en','km');
+  document.body.dataset.step=step;
+  $('#brand').textContent=t('December wishes','ពាក្យជូនពរខែធ្នូ');
+  $('#credit').textContent=t('With ♡, ','ដោយក្តីស្រឡាញ់ពី ')+settings.from;
+  $('#english').setAttribute('aria-pressed',!kh);
+  $('#khmer').setAttribute('aria-pressed',kh);
+  $('#back').style.visibility=step?'visible':'hidden';
+  $('#back').setAttribute('aria-label',t('Back','ត្រឡប់ក្រោយ'));
+  $('#dismiss').setAttribute('aria-label',t('Close','បិទ'));
+  $('#dots').innerHTML=Array.from({length:9},(_,i)=>'<i class="'+(i===step?'active':'')+'"></i>').join('');
+  paletteLabels();musicLabels();
+  let html='';
+  const greeting=msg(0).split(settings.nickname)[0];
+  switch(step){
     case 0:
-      cls='split';
-      html='<div class="words"><small>'
-        + t('A little surprise','កាដូតូចមួយ')+'</small><h1>'
-        + t('For you,','ជូនចំពោះ')+' <br><em>LyMey'+heart+'</em></h1><p>'
-        + t('There’s something I’ve wanted to tell you. I finally found the words this Christmas.','មានរឿងមួយដែលខ្ញុំចង់ប្រាប់ LyMey យូរហើយ។ ដល់បុណ្យណូអែលនេះ ទើបខ្ញុំរកពាក្យនិយាយបាន។')+'</p>'+next(t('Open your gift','បើកកាដូ'))+'</div><button class="art" data-act="next"><img src="'+gift+'" alt="'
-        + t('Open the gift with a ribbon','បើកកាដូ')+'"></button>';
+      html=split(action('next',art('present'), 'unbox'),'<small>✧　'+t('A little surprise','កាដូតូចមួយ')+'　✧</small><h1>'+greeting+'<em>'+settings.nickname+' ♡</em></h1>'+text(msg(1)+' '+msg(2))+next(msg(3)));
       break;
     case 1:
-      html='<small>'+t('03 December','ថ្ងៃទី ៣ ខែធ្នូ')+'　✦　Seng Rachana</small><h2>'
-        + t('Happy belated birthday,','សូមជូនពររីករាយថ្ងៃកំណើតយឺតបន្តិចណា')+'<br><em>LyMey!</em></h2><p>'
-        + t('I’m sorry I missed December 3rd. If I could go back, I’d stay up until midnight just to be the first to wish you a happy birthday.','សុំទោសណា ដែលខ្ញុំខកខានមិនបានជូនពរ LyMey កាលពីថ្ងៃទី ៣ ខែធ្នូ។ បើអាចត្រឡប់ទៅថ្ងៃនោះវិញ ខ្ញុំនឹងនៅចាំដល់ម៉ោង ១២ យប់ ដើម្បីបានជូនពរអ្នកមុនគេ។')+'</p>'+next(media.photos.length?t('A few photos','មើលរូបថត'):t('A note for you','សំបុត្រជូនអ្នក'));
+      html=split(photos.length?photo():cake(),'<small>'+t(...settings.birthday)+' · '+settings.name+'</small>'+title(4)+text(msg(5))+next(msg(6)));
       break;
     case 2:
-      html='<small>'
-        + t('Little moments','អនុស្សាវរីយ៍')+'</small><div><button class="photo" data-act="zoom"><img alt="LyMey" src="'+media.photos[idx]+'"></button></div><div class="row"><button data-act="prev" aria-label="'+t('Previous','រូបមុន')+'">←</button>'+(idx+1)+' / '+media.photos.length+'<button data-act="more" aria-label="'+t('Next photo','រូបបន្ទាប់')+'">→</button></div>'+next(t('Your letter','សំបុត្ររបស់អ្នក'));
+      html=split((photos.length?photo(Math.min(1,photos.length-1)):'')+books+note(motivation<0?msg(9):msg(motivation))+action('motivate',msg(10)+' ✧'),title(7)+paper(8)+turn());
       break;
     case 3:
-      html=opened?'<article class="letter"><em>LyMey,</em><p>'
-        + t('Sometimes I finish talking to you, put my phone down, and realize I’m still smiling. I wonder if you know how long that feeling stays with me.','ពេលខ្លះ និយាយជាមួយ LyMey ចប់ ដាក់ទូរស័ព្ទចុះហើយ ទើបខ្ញុំដឹងថាខ្លួនឯងនៅតែញញឹម។ មិនដឹងថា LyMey ដឹងអត់ថា អារម្មណ៍ល្អនោះនៅជាមួយខ្ញុំបានយូរប៉ុណ្ណា។')+'</p><p>'
-        + t('I think that’s when I knew I liked you. Even on an ordinary day, when something funny happens, my first thought is, “I can’t wait to tell LyMey.”','ប្រហែលជាពេលនោះហើយដែលខ្ញុំដឹងថា ខ្ញុំចូលចិត្ត LyMey។ សូម្បីតែថ្ងៃធម្មតា ពេលជួបរឿងអីកំប្លែងបន្តិច រឿងដំបូងដែលខ្ញុំគិតគឺ «ចង់ប្រាប់ LyMey ឥឡូវនេះតែម្តង»។')+'</p><p>'
-        + t('For your birthday, I hope you have someone who listens just as closely on the days you can barely find the words as on the days you can’t stop laughing. I’d love to be that person for you.','ក្នុងថ្ងៃកំណើតនេះ ខ្ញុំសូមជូនពរឲ្យ LyMey មានមនុស្សម្នាក់ដែលចាំស្តាប់អ្នក ទាំងថ្ងៃដែលអ្នកសើចមិនឈប់ និងថ្ងៃដែលអ្នកពិបាកចិត្តរហូតរកពាក្យនិយាយមិនចេញ។ ខ្ញុំចង់ធ្វើជាមនុស្សម្នាក់នោះសម្រាប់អ្នក។')+'</p><em>Voath ♡</em></article>'+next(t('Make a wish','ផ្សងប្រាថ្នា')):'<h2>'
-        + t('A letter for <em>you</em>','សំបុត្រជូន<em>អ្នក</em>')+'</h2><button class="envelope" data-act="letter" aria-label="'+t('Open letter','បើកសំបុត្រ')+'"><b>♥</b></button><button data-act="letter">'
-        + t('Open your letter','បើកសំបុត្រ')+'</button>';
+      html='<div class="letter">'+title(21)+paper(22)+turn()+'</div>';
       break;
     case 4:
-      html='<h2>'+ (blown?t('Wish <em>made!</em>','បានផ្សងប្រាថ្នាហើយ!'):t('Make a <em>wish</em>','ផ្សងប្រាថ្នា'))+'</h2><div class="cake '+(blown?'off':'')+'"><div class="candle"><i class="flame"></i></div></div><p>'
-        + (blown ? t('I hope it comes true, LyMey.','សូមឲ្យបំណងរបស់ LyMey ក្លាយជាការពិតណា។') : t('Close your eyes. Think of the one thing you wish for when no one else is listening.','បិទភ្នែកបន្តិចណា ហើយនឹកដល់បំណងមួយដែល LyMey តែងតែប្រាថ្នាស្ងាត់ៗក្នុងចិត្ត។'))+'</p>'+(blown?next(t('Three tiny gifts','កាដូតូចៗបី')):'<button class="cta" data-act="blow">'
-        + t('Blow out the candle','ផ្លុំពន្លត់ទៀន')+'</button>');
+      html='<div class="center">'+title(24)+(photos.length?photo(idx)+note(msg(25+idx%10))+galleryNav():art('present')+note(pending?t('Finding your photos…','កំពុងរករូបថត…'):t('I hope you’re smiling right now.','សង្ឃឹមថាពេលនេះអ្នកកំពុងញញឹម។')))+next()+'</div>';
       break;
     case 5:
-      html='<h2>'
-        + t('Pick a <em>gift</em>','ជ្រើសរើសកាដូ')+'</h2><div class="gifts">'+[0,1,2].map(i=>'<button aria-label="'+t('Gift ','កាដូទី ')+(i+1)+'" class="'+(picks.has(i)?'seen':'')+'" data-act="'+i+'">'+(picks.has(i)?'♡':'<img alt="" src="'+gift+'">')+'</button>').join('')+'</div><p>'+([t('My favorite part of a conversation with you is when we’re about to say goodbye and find one more thing to talk about.','ខ្ញុំចូលចិត្តបំផុត ពេលយើងរៀបនឹងលាគ្នាហើយ ស្រាប់តែមានរឿងមួយទៀតឲ្យយើងនិយាយបន្ត។'),t('On the days you feel tired, I hope you know you can come to me exactly as you are. You don’t have to put on a smile.','ថ្ងៃណាដែល LyMey ហត់ចិត្ត អ្នកអាចមកនិយាយជាមួយខ្ញុំបានណា។ មិនបាច់បង្ខំខ្លួនឯងឲ្យញញឹមទេ។'),t('If I could give you one more gift, it would be a moment to see yourself through my eyes. You’d understand why I smile.','បើខ្ញុំអាចជូនកាដូមួយទៀត ខ្ញុំចង់ឲ្យ LyMey បានឃើញខ្លួនឯងតាមកែវភ្នែកខ្ញុំមួយភ្លែត។ ពេលនោះអ្នកនឹងយល់ថា ហេតុអ្វីបានជាខ្ញុំញញឹម។')][pick]||t('There’s a little thought inside each one.','ក្នុងកាដូនីមួយៗមានសារខ្លីមួយ។'))+'</p>'+next(t('One last wish','ពាក្យជូនពរចុងក្រោយ'));
+      html=split(cake(),blown?title(38)+text(msg(39))+next():title(35)+text(msg(36))+action('blow',msg(37),'primary'));
       break;
-    default:
-      html='<small>'+t('25 December','ថ្ងៃទី ២៥ ខែធ្នូ')+'</small><h2>'
-        + t('Merry Christmas,','រីករាយបុណ្យណូអែល')+'<br><em>LyMey ♡</em></h2><p>'
-        + t('I asked you to make a wish. I made one too. Next December 3rd, I hope I get to say “Happy birthday” to you in person and see you smile.','ខ្ញុំបានឲ្យ LyMey ផ្សងប្រាថ្នា។ ខ្ញុំក៏បានផ្សងមួយដែរ។ នៅថ្ងៃទី ៣ ខែធ្នូ ឆ្នាំក្រោយ ខ្ញុំសង្ឃឹមថានឹងបាននិយាយថា «សូមជូនពររីករាយថ្ងៃកំណើតយឺតបន្តិចណា LyMey» នៅចំពោះមុខអ្នក ហើយបានឃើញអ្នកញញឹម។')+'</p><p>— Voath</p>'+next(t('Open again','បើកម្តងទៀត'));
- }
- stage.innerHTML='<section class="'+cls+'">'+html+'</section>';
- if(step===2){let x;const b=$('.photo');b.ontouchstart=e=>x=e.touches[0].clientX;b.ontouchend=e=>{let d=x-e.changedTouches[0].clientX;if(Math.abs(d)>45){e.preventDefault();slide(d>0?1:-1)}}}
+    case 6:
+      html='<div class="center"><h2>'+t('Three little surprises','កាដូតូចៗបី')+'</h2><div class="gifts">'+giftLabels().map((s,i)=>action(i,art('present')+s,pick===i?'chosen':'')).join('')+'</div>'+(pick>=0?text(msg(40+pick)):'')+next()+'</div>';
+      break;
+    case 7:
+      html=split('<div class="festive">'+art('tree')+(photos.length?photo(photos.length-1):'')+'</div>','<small>'+t(...settings.christmas)+'</small>'+title(43)+text(msg(44))+note(msg(45))+next());
+      break;
+    case 8:
+      html=split(photos.length?photo(photos[settings.favoritePhoto]?settings.favoritePhoto:0):art('present'),title(46)+paper(47)+turn());
+  }
+  stage.innerHTML='<section>'+html+'</section>';
+  if($('.unbox'))$('.unbox').setAttribute('aria-label',t('Open gift','បើកកាដូ'));
 }
-function slide(n){idx=(idx+n+media.photos.length)%media.photos.length;render()}
-// Handle buttons inside the active screen
+function go(n){
+  page=0;step=n;
+  if(step>8){step=idx=0;blown=false;pick=motivation=-1;audio.pause();audio.currentTime=0;requested=false}
+  render();window.scrollTo(0,0);
+  if(step===8)celebrate();
+}
+$('#back').onclick=()=>go(Math.max(0,step-1));
+function slide(delta){
+  idx=(idx+delta+photos.length)%photos.length;
+  render();
+}
+let startX=0,swiped=false;
+stage.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;swiped=false},{passive:true});
+stage.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-startX;
+  if(step===4&&photos.length>1&&Math.abs(dx)>48){swiped=true;slide(dx<0?1:-1)}
+},{passive:true});
+const viewer=$('dialog');
+viewer.onclick=()=>viewer.close();
 stage.onclick=e=>{
- const b=e.target.closest('button');if(!b)return;
- const a=b.dataset.act;
- chime(step);if(a==='zoom')return b.classList.toggle('zoom');
- if(a==='prev'||a==='more')return slide(a==='prev'?-1:1);
- if(a==='next'){
- if(step===0){music();burst(.5,.48)}
- step++;if(step===2&&!media.photos.length)step++;
- if(step===6)for(let i=0;i<6;i++)setTimeout(()=>{if(step===6)burst(.15+Math.random()*.7,.15+Math.random()*.45)},i*450);
- if(step>6){step=idx=0;media.photos=photoPaths.filter(file=>available.has(file));opened=blown=false;picks.clear();pick=-1;audio.pause();audio.currentTime=0}
- }else if(a==='letter')opened=true;
- else if(a==='blow'){blown=true;burst(.5,.4)}
- else{pick=Number(a);picks.add(pick);burst(.5,.45)}
- render();scrollTo(0,0)
+  const btn=e.target.closest('button');if(!btn||busy)return;
+  const act=btn.dataset.act;
+  if(act==='zoom'){
+    if(swiped){swiped=false;return}
+    $('dialog img').src=btn.querySelector('img').src;viewer.showModal();return;
+  }
+  if(act==='next'&&step===0){
+    play();busy=true;$('.unbox').classList.add('opening');celebrate();
+    setTimeout(()=>{busy=false;go(1)},reduce?0:540);return;
+  }
+  if(act==='next'||act==='skip')return go(step+1);
+  if(act==='prev'||act==='more')return slide(act==='more'?1:-1);
+  if(act==='motivate'){
+    let old=motivation;do{motivation=11+Math.floor(Math.random()*10)}while(motivation===old);
+    $('.visual .hand').textContent=msg(motivation);return;
+  }
+  if(act==='earlier'||act==='page'){page+=act==='page'?1:-1;window.scrollTo(0,0)}
+  if(act==='blow'){blown=true;celebrate()}
+  if(['0','1','2'].includes(act))pick=Number(act);
+  render();
 };
-// Falling snow and celebration particles
-const c=$('canvas'),g=c.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let snow=[],sparks=[];
-function resize(){c.width=innerWidth;c.height=innerHeight;snow=Array.from({length:Math.min(innerWidth/6,210)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:.4+Math.random()*1.35,v:.14+Math.random()*.38}))}
-function burst(x,y){if(reduce)return;for(let i=0;i<92;i++){let a=Math.random()*6.283,s=1+Math.random()*6;sparks.push({x:x*c.width,y:y*c.height,v:Math.cos(a)*s,w:Math.sin(a)*s-1,l:1})}}
-function draw(time=0){g.clearRect(0,0,c.width,c.height);snow.forEach(({x,y,r,v},i)=>{g.globalAlpha=.4+.32*Math.sin(i+time*.001);g.fillStyle=i%3?'hsl('+theme[2]+' 95% 83%)':'white';g.beginPath();g.arc(x,y,r,0,7);g.fill();if(i%12===0){g.fillRect(x-4,y,8,.8);g.fillRect(x,y-5,.8,10)}snow[i].y=(y+v)%c.height});sparks=sparks.filter(p=>p.l>0);for(let p of sparks){g.globalAlpha=p.l;g.fillStyle='hsl('+theme[2]+' 95% 74%)';g.fillRect(p.x+=p.v,p.y+=p.w,3,4);p.w+=.06;p.l-=.012}if(!reduce)requestAnimationFrame(draw)}
-onresize=()=>{resize();if(reduce)draw()};resize();draw();render();
+
+// Lightweight background and fireworks. Only the decorations follow theme colors.
+const canvas=$('canvas'),g=canvas.getContext('2d');
+let dust=[],fire=[];
+function fit(){
+  canvas.width=innerWidth;canvas.height=innerHeight;
+  dust=Array.from({length:Math.min(110,innerWidth/8)},()=>({x:Math.random(),y:Math.random(),v:.2+Math.random()*.6}));
+}
+function burst(){
+  for(let j=0;j<3;j++){
+    const x=(.12+Math.random()*.76)*innerWidth,y=(.12+Math.random()*.48)*innerHeight;
+    for(let i=0;i<48;i++){
+      const a=i*Math.PI/24,v=1+Math.random()*3;
+      fire.push({x,y,vx:Math.sin(a)*v,vy:Math.cos(a)*v,life:1});
+    }
+  }
+}
+function celebrate(){
+  if(reduce)return;
+  burst();setTimeout(burst,580);
+}
+function draw(ms=0){
+  const w=canvas.width,h=canvas.height;
+  g.clearRect(0,0,w,h);
+  dust.forEach((d,i)=>{
+    const a=ms*.001+i;
+    g.save();g.translate(w*d.x+Math.sin(a*.55)*30,h*d.y);g.rotate(a);
+    g.globalAlpha=.52+.3*Math.sin(a*1.7);
+    g.fillStyle=i%3===0?'hsl('+theme[2]+' 85% 72%)':'white';
+    if(step===7||i%4===1){
+      g.beginPath();g.arc(0,0,1+3*d.v,0,7);g.fill();
+    }else if(i%4===0){
+      g.beginPath();g.ellipse(0,0,d.v*6,d.v*12,0,0,7);g.fill();
+    }else{
+      g.font=(10+12*d.v)+'px Georgia';g.fillText(i%9?'✦':'♡',0,0);
+    }
+    g.restore();d.y=(d.y+d.v/h)%1;
+  });
+  fire=fire.filter(p=>p.life>0);
+  fire.forEach((p,i)=>{
+    g.globalAlpha=p.life;g.fillStyle=i%3?'hsl('+theme[2]+' 92% 64%)':'#fff6be';
+    g.fillRect(p.x+=p.vx,p.y+=p.vy,3,i%2?7:3);p.vy+=.042;p.life-=.012;
+  });
+  g.globalAlpha=1;
+  if(!reduce)requestAnimationFrame(draw);
+}
+window.addEventListener('resize',()=>{fit();if(reduce)draw()});
+fit();draw();render();loadMedia();

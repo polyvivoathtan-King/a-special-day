@@ -1,34 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-
-  <meta name="robots" content="noindex,nofollow">
-  <title>For LyMey · A December wish</title>
-  <link rel="stylesheet" href="style.css?v=colors3">
-  <script src="script.js?v=colors3" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A little December surprise</title>
+<link rel="stylesheet" href="style.css?v=dream7">
+<script src="config.js?v=dream7" defer></script>
+<script src="translations.js?v=dream7" defer></script>
+<script src="script.js?v=dream7" defer></script>
 </head>
 <body>
-  <header>
-    <span><svg viewBox="0 0 32 32"><path d="M16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16Q15 15 16 1ZM5 3v6M2 6h6m18 17v6m-3-3h6"/></svg><strong id="brand">December wishes</strong></span>
-    <nav>
-      <div class="langs">
-        <button id="english" lang="en">English</button>
-        <button id="khmer" lang="km">ខ្មែរ</button>
-      </div>
-      <button id="palette" aria-expanded="false" aria-controls="chooser"><i></i><strong></strong></button>
-      <button id="sound" aria-label="Toggle sound"></button>
-    </nav>
-    <aside id="chooser" hidden>
-      <div class="panel-title"><strong id="choose"></strong><button id="close">×</button></div>
-      <div id="choices"></div>
-      <button id="copy"></button>
-      <input readonly hidden id="link">
-    </aside>
-  </header>
-  <main id="stage" aria-live="polite"></main>
-  <footer><span>03 Dec　<b>✧</b>　25 Dec</span><span>Made with <b>♡</b> by Voath</span></footer>
-  <canvas></canvas>
-</body>
-</html>
+<div id="sky" aria-hidden="true"><div class="moon"></div><div class="clouds"></div><div class="clouds lower"></div><div class="meteor"></div><div class="butterfly"></div></div>
+<canvas aria-hidden="true"></canvas>
+<header>
+  <div class="mark"><svg viewBox="0 0 40 40" width="32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="9" width="34" height="23" rx="4"/><path d="M4 11L20 23 36 11M4 30L15 20M36 30L25 20"/><path fill="currentColor" d="M20 27Q8 17 16 16Q19 16 20 19Q23 13 27 17Q30 20 20 27"/></svg><span id="brand"></span></div>
+  <nav>
+    <div class="langs"><button id="english" lang="en">English</button><button id="khmer" lang="km">ខ្មែរ</button></div>
+    <button id="palette" aria-controls="chooser" aria-expanded="false"><i></i><strong></strong></button>
+    <button id="sound">♫</button>
+    <button id="mute" hidden></button>
+  </nav>
+  <aside id="chooser" hidden>
+    <div class="panel-title"><strong id="choose"></strong><button id="close">×</button></div>
+    <div id="choices"></div><button id="copy"></button><input readonly hidden id="link">
+  </aside>
+</header>
+<main id="stage" aria-live="polite"></main>
+<footer><button id="back">←</button><div id="dots"></div><span id="credit"></span></footer>
+<dialog><button id="dismiss">×</button><img alt=""></dialog>
+</body></html>
